@@ -1,0 +1,76 @@
+{
+  "name": "env_information_diagnostic_v1",
+  "entry": "diagnose",
+  "purpose": "Measure whether environment data contain information beyond the clean image judgement on validation and whether temporal order adds to weather totals",
+  "seed": 42,
+  "environment": {
+    "sequence_channels": [
+      "era5_temperature_mean_c",
+      "era5_temperature_min_c",
+      "era5_temperature_max_c",
+      "era5_dewpoint_c",
+      "era5_derived_rh_pct",
+      "era5_precipitation_mm",
+      "tamsat_precipitation_mm"
+    ],
+    "sequence_length": 60,
+    "excluded_channels": {"arc_precipitation_mm": "Incomplete 60 day windows for 4851 of 18140 images"},
+    "summary_specs": [
+      ["tamsat_precipitation_mm", "sum", 10],
+      ["tamsat_precipitation_mm", "sum", 30],
+      ["tamsat_precipitation_mm", "sum", 60],
+      ["tamsat_precipitation_mm", "dry_days", 30],
+      ["tamsat_precipitation_mm", "dry_days", 60],
+      ["tamsat_precipitation_mm", "longest_dry_spell", 30],
+      ["tamsat_precipitation_mm", "longest_dry_spell", 60],
+      ["era5_precipitation_mm", "sum", 10],
+      ["era5_precipitation_mm", "sum", 30],
+      ["era5_temperature_mean_c", "mean", 30],
+      ["era5_temperature_min_c", "min", 30],
+      ["era5_temperature_max_c", "max", 30],
+      ["era5_dewpoint_c", "mean", 10],
+      ["era5_dewpoint_c", "mean", 30],
+      ["era5_derived_rh_pct", "mean", 30]
+    ],
+    "control_rain_column": 1
+  },
+  "weather": {
+    "inner_fraction": 0.1,
+    "logistic_c": 1.0,
+    "gbdt": {"learning_rate": 0.05, "max_leaf_nodes": 15, "min_samples_leaf": 50, "l2_regularization": 1.0},
+    "gbdt_max_iter": 500,
+    "rocket_kernels": 10000,
+    "rocket_c_grid": [0.001, 0.01, 0.1],
+    "rocket_max_iter": 500,
+    "jobs": 4,
+    "lstm_hidden": 64,
+    "lstm_learning_rate": 0.001,
+    "lstm_batch_size": 256,
+    "lstm_max_epochs": 60,
+    "lstm_patience": 6
+  },
+  "weather_models": [
+    {"name": "summary_logistic", "input": "summary", "kind": "summary_logistic"},
+    {"name": "summary_gbdt", "input": "summary", "kind": "summary_gbdt"},
+    {"name": "rocket", "input": "sequence", "kind": "rocket_logistic"},
+    {"name": "lstm", "input": "sequence", "kind": "sequence_lstm"},
+    {"name": "rocket_day_shuffled", "input": "sequence_day_shuffled", "kind": "rocket_logistic"},
+    {"name": "lstm_day_shuffled", "input": "sequence_day_shuffled", "kind": "sequence_lstm"}
+  ],
+  "positive_controls": [
+    {"name": "rocket", "input": "sequence", "kind": "rocket_logistic"},
+    {"name": "lstm", "input": "sequence", "kind": "sequence_lstm"}
+  ],
+  "stacking": {
+    "learners": ["logistic", "gbdt"],
+    "logistic_c": 1.0,
+    "gbdt": {"learning_rate": 0.05, "max_iter": 150, "max_leaf_nodes": 8, "min_samples_leaf": 20, "l2_regularization": 1.0},
+    "folds": 5,
+    "repeats": 5,
+    "sample_shuffles": 3,
+    "bootstrap": 2000,
+    "seed": 42,
+    "low_confidence_threshold": 0.6,
+    "direct_sets": ["summary", "das", "sar", "stage", "summary_das_sar"]
+  }
+}

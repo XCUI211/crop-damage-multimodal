@@ -1,0 +1,26 @@
+{
+  "name": "c_prime_fixed_seed42",
+  "purpose": "Framework validation by retraining C prime on the existing fixed train and validation split for comparison with the frozen historical C prime seed 42",
+  "protocol": {"type": "fixed"},
+  "seeds": [42],
+  "image": {"representation": "c_head_embedding"},
+  "training": {
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 30,
+    "patience": 5,
+    "sampler": "natural",
+    "selection": "First strictly best selection macro F1 starting at epoch one"
+  },
+  "models": [
+    {
+      "name": "C_prime",
+      "fusion": "zero",
+      "hidden": 128,
+      "dropout": 0.3,
+      "environment_width": 16,
+      "environment": {"type": "none"}
+    }
+  ]
+}
