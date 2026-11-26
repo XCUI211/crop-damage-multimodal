@@ -1,0 +1,13 @@
+raw/
+downloads/
+results/
+processed/*
+!processed/split_assignments.csv
+*.pt
+*.npz
+*.npy
+*.tar.gz
+*.zip
+*.JPG
+.venv/
+__pycache__/

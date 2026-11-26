@@ -1,0 +1,11 @@
+torch==2.1.2
+torchvision==0.16.0
+numpy==1.25.1
+pandas==2.0.3
+scipy==1.11.1
+scikit-learn==1.7.2
+timm==1.0.15
+Pillow==9.5.0
+PyYAML==6.0
+pytest
+aeon
