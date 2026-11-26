@@ -1,0 +1,22 @@
+{
+  "name": "finetune_dinov2_512_es_seed123",
+  "entry": "finetune",
+  "purpose": "Seed control for step 2 with the unchanged step 1 DINOv2 518 by 392 early stopping recipe so objective changes can be compared against seed to seed variation",
+  "backbone": "dinov2_vitb14",
+  "width": 512,
+  "height": 384,
+  "epochs": 30,
+  "warmup_epochs": 2,
+  "lr": 0.0002,
+  "layer_decay": 0.75,
+  "weight_decay": 0.05,
+  "drop_path": 0.1,
+  "label_smoothing": 0.1,
+  "ema_decay": 0.9995,
+  "batch_size": 32,
+  "workers": 8,
+  "seed": 123,
+  "inner_fraction": 0.1,
+  "patience": 5,
+  "fixres_epochs": 0
+}

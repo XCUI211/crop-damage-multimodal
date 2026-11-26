@@ -1,0 +1,20 @@
+{
+  "name": "finetune_dinov2_512_seed42",
+  "entry": "finetune",
+  "purpose": "Step 1b top ranked backbone from step 1a at the 512 by 384 frame which becomes 518 by 392 for patch size 14",
+  "backbone": "dinov2_vitb14",
+  "width": 512,
+  "height": 384,
+  "epochs": 30,
+  "warmup_epochs": 2,
+  "fixres_epochs": 2,
+  "lr": 0.0002,
+  "layer_decay": 0.75,
+  "weight_decay": 0.05,
+  "drop_path": 0.1,
+  "label_smoothing": 0.1,
+  "ema_decay": 0.9995,
+  "batch_size": 32,
+  "workers": 8,
+  "seed": 42
+}

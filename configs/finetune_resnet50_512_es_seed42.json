@@ -1,0 +1,22 @@
+{
+  "name": "finetune_resnet50_512_es_seed42",
+  "entry": "finetune",
+  "purpose": "Step 1b ablation of training recipe and resolution with the same ResNet 50 family as the historical backbone. Early stopping on a farmer held out tenth of the training split because the fixed 30 epoch ResNet run overfit",
+  "backbone": "resnet50",
+  "width": 512,
+  "height": 384,
+  "epochs": 30,
+  "warmup_epochs": 2,
+  "fixres_epochs": 0,
+  "lr": 0.0002,
+  "layer_decay": 0.75,
+  "weight_decay": 0.05,
+  "drop_path": 0.1,
+  "label_smoothing": 0.1,
+  "ema_decay": 0.9995,
+  "batch_size": 32,
+  "workers": 8,
+  "seed": 42,
+  "inner_fraction": 0.1,
+  "patience": 5
+}

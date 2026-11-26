@@ -1,0 +1,14 @@
+{
+  "name": "backbone_probe_v1",
+  "entry": "probe",
+  "purpose": "Step 1a screening of frozen pretrained backbones with a linear head at the 512 by 384 frame on the fixed train and validation split",
+  "backbones": ["resnet50", "convnextv2_tiny", "efficientnetv2_s", "dinov2_vitb14", "resnet50_eotg_finetuned224"],
+  "selection_rule": "Rank the three non ResNet ImageNet backbones by validation macro F1 with log loss as tie break and fine tune the top two",
+  "width": 512,
+  "height": 384,
+  "batch_size": 32,
+  "workers": 8,
+  "inner_fraction": 0.1,
+  "c_grid": [0.001, 0.01, 0.1, 1.0],
+  "seed": 42
+}
