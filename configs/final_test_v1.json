@@ -1,0 +1,37 @@
+{
+  "name": "final_test_v1",
+  "entry": "final_test",
+  "purpose": "Single held out test estimate of the final DINOv2 image model against the C prime model on which the multimodal work was built, following docs/final_test_protocol.md",
+  "hypothesis": "The DINOv2 518 by 392 recipe has a higher test macro F1 than C prime",
+  "decision_rule": "Mean macro F1 over the DINOv2 seeds minus mean macro F1 over the five C prime seeds is supported if the lower end of the 95 percent farmer cluster bootstrap interval is above zero and the result is reported whichever way it falls",
+  "new_models": {
+    "DINOv2_seed_42": "finetune_dinov2_512_es_seed42",
+    "DINOv2_seed_123": "finetune_dinov2_512_es_seed123",
+    "ResNet50_ES_seed_42": "finetune_resnet50_512_es_seed42"
+  },
+  "existing_models": {
+    "C_prime_seed_42": "analysis/c_prime_i_final_test/C_prime_seed_42/test_predictions.csv",
+    "C_prime_seed_123": "analysis/c_prime_i_final_test/C_prime_seed_123/test_predictions.csv",
+    "C_prime_seed_2024": "analysis/c_prime_i_final_test/C_prime_seed_2024/test_predictions.csv",
+    "C_prime_seed_3407": "analysis/c_prime_i_final_test/C_prime_seed_3407/test_predictions.csv",
+    "C_prime_seed_9999": "analysis/c_prime_i_final_test/C_prime_seed_9999/test_predictions.csv",
+    "I_seed_42": "analysis/c_prime_i_final_test/I_seed_42/test_predictions.csv",
+    "I_seed_123": "analysis/c_prime_i_final_test/I_seed_123/test_predictions.csv",
+    "I_seed_2024": "analysis/c_prime_i_final_test/I_seed_2024/test_predictions.csv",
+    "I_seed_3407": "analysis/c_prime_i_final_test/I_seed_3407/test_predictions.csv",
+    "I_seed_9999": "analysis/c_prime_i_final_test/I_seed_9999/test_predictions.csv"
+  },
+  "existing_validation_summary": "analysis/c_prime_i_final_test/summary_mean_std.csv",
+  "groups": {
+    "C_prime": ["C_prime_seed_42", "C_prime_seed_123", "C_prime_seed_2024", "C_prime_seed_3407", "C_prime_seed_9999"],
+    "I": ["I_seed_42", "I_seed_123", "I_seed_2024", "I_seed_3407", "I_seed_9999"],
+    "ResNet50_ES": ["ResNet50_ES_seed_42"],
+    "DINOv2": ["DINOv2_seed_42", "DINOv2_seed_123"]
+  },
+  "primary": ["C_prime", "DINOv2"],
+  "secondary": [["I", "DINOv2"], ["C_prime", "ResNet50_ES"], ["ResNet50_ES", "DINOv2"]],
+  "validation_check": {"min_argmax_agreement": 0.999, "max_probability_difference": 0.01},
+  "ece_bins": 15,
+  "bootstrap": 2000,
+  "seed": 42
+}
