@@ -1,0 +1,63 @@
+{
+  "name": "late_fusion_dinov2_crossfit_v1",
+  "entry": "late_fusion",
+  "purpose": "Test whether weather SAR DAS and growth stage add information to DINOv2 image predictions when a light fusion model is trained on out of fold training predictions and evaluated on validation. Test is never read",
+  "hypotheses": {
+    "H1_weather_low_extent_drought": "Adding the 60 day weather summary to the image log probabilities lowers log loss on validation images with manual label drought and publisher extent 10 or 20 against both the image only fusion and the same fusion with weather rows shuffled",
+    "H2_environment_mature_stage": "Adding weather DAS SAR and growth stage together lowers log loss on validation images with growth stage M against both the image only fusion and the same fusion with only the weather rows shuffled"
+  },
+  "decision_rule": "A hypothesis is supported when the logistic fusion meets it with both 95 percent farmer bootstrap intervals of the log loss difference below zero on validation and the matching training cross fitted difference has the same sign. The overall validation log loss must not rise beyond its interval. Macro F1 is reported to show whether decisions change. Gradient boosting is a secondary learner. Hyperparameters are fixed here and not tuned",
+  "seed": 42,
+  "crossfit_runs": [
+    "crossfit_dinov2_512_es_fold0",
+    "crossfit_dinov2_512_es_fold1",
+    "crossfit_dinov2_512_es_fold2",
+    "crossfit_dinov2_512_es_fold3",
+    "crossfit_dinov2_512_es_fold4"
+  ],
+  "environment": {
+    "sequence_channels": [
+      "era5_temperature_mean_c",
+      "era5_temperature_min_c",
+      "era5_temperature_max_c",
+      "era5_dewpoint_c",
+      "era5_derived_rh_pct",
+      "era5_precipitation_mm",
+      "tamsat_precipitation_mm"
+    ],
+    "sequence_length": 60,
+    "excluded_channels": {"arc_precipitation_mm": "Incomplete 60 day windows for 4851 of 18140 images"},
+    "summary_specs": [
+      ["tamsat_precipitation_mm", "sum", 10],
+      ["tamsat_precipitation_mm", "sum", 30],
+      ["tamsat_precipitation_mm", "sum", 60],
+      ["tamsat_precipitation_mm", "dry_days", 30],
+      ["tamsat_precipitation_mm", "dry_days", 60],
+      ["tamsat_precipitation_mm", "longest_dry_spell", 30],
+      ["tamsat_precipitation_mm", "longest_dry_spell", 60],
+      ["era5_precipitation_mm", "sum", 10],
+      ["era5_precipitation_mm", "sum", 30],
+      ["era5_temperature_mean_c", "mean", 30],
+      ["era5_temperature_min_c", "min", 30],
+      ["era5_temperature_max_c", "max", 30],
+      ["era5_dewpoint_c", "mean", 10],
+      ["era5_dewpoint_c", "mean", 30],
+      ["era5_derived_rh_pct", "mean", 30]
+    ]
+  },
+  "feature_sets": {
+    "image_only": [],
+    "stage": ["stage"],
+    "das": ["das"],
+    "sar": ["sar"],
+    "weather": ["summary"],
+    "all": ["summary", "das", "sar", "stage"]
+  },
+  "learners": ["logistic", "gbdt"],
+  "logistic_c": 1.0,
+  "gbdt": {"learning_rate": 0.05, "max_iter": 150, "max_leaf_nodes": 8, "min_samples_leaf": 20, "l2_regularization": 1.0},
+  "shuffles": 3,
+  "train_cross_fit_folds": 5,
+  "bootstrap": 2000,
+  "low_extents": ["10", "20"]
+}

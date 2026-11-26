@@ -1,0 +1,151 @@
+{
+  "name": "late_fusion_grouping_check_v1",
+  "entry": "late_fusion_grouping",
+  "purpose": "Check whether the weather gain seen in farmer grouped training cross fitting of the late fusion survives when the fusion is cross fitted with held out capture months or held out locations. Only the grouping of the training cross fitting changes. Validation and test are not scored",
+  "hypothesis": "If weather mainly identifies when and where images were taken then its training cross fitted gain over the shuffled weather control shrinks toward zero once whole capture months or whole locations are held out",
+  "decision_rule": "For the gradient boosting fusion with weather on all training images the log loss gain over shuffled weather is attributed to time or location leakage when under the capture month or location grouping it is less than half of the farmer grouping gain or its 95 percent farmer bootstrap interval includes zero. The logistic fusion is reported alongside. The weather alone model without image inputs shows how much label information weather carries under each grouping",
+  "seed": 42,
+  "crossfit_runs": [
+    "crossfit_dinov2_512_es_fold0",
+    "crossfit_dinov2_512_es_fold1",
+    "crossfit_dinov2_512_es_fold2",
+    "crossfit_dinov2_512_es_fold3",
+    "crossfit_dinov2_512_es_fold4"
+  ],
+  "groupings": [
+    "farmer",
+    "capture_month",
+    "location"
+  ],
+  "environment": {
+    "sequence_channels": [
+      "era5_temperature_mean_c",
+      "era5_temperature_min_c",
+      "era5_temperature_max_c",
+      "era5_dewpoint_c",
+      "era5_derived_rh_pct",
+      "era5_precipitation_mm",
+      "tamsat_precipitation_mm"
+    ],
+    "sequence_length": 60,
+    "excluded_channels": {
+      "arc_precipitation_mm": "Incomplete 60 day windows for 4851 of 18140 images"
+    },
+    "summary_specs": [
+      [
+        "tamsat_precipitation_mm",
+        "sum",
+        10
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "sum",
+        30
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "sum",
+        60
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "dry_days",
+        30
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "dry_days",
+        60
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "longest_dry_spell",
+        30
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "longest_dry_spell",
+        60
+      ],
+      [
+        "era5_precipitation_mm",
+        "sum",
+        10
+      ],
+      [
+        "era5_precipitation_mm",
+        "sum",
+        30
+      ],
+      [
+        "era5_temperature_mean_c",
+        "mean",
+        30
+      ],
+      [
+        "era5_temperature_min_c",
+        "min",
+        30
+      ],
+      [
+        "era5_temperature_max_c",
+        "max",
+        30
+      ],
+      [
+        "era5_dewpoint_c",
+        "mean",
+        10
+      ],
+      [
+        "era5_dewpoint_c",
+        "mean",
+        30
+      ],
+      [
+        "era5_derived_rh_pct",
+        "mean",
+        30
+      ]
+    ]
+  },
+  "feature_sets": {
+    "image_only": [],
+    "stage": [
+      "stage"
+    ],
+    "weather": [
+      "summary"
+    ],
+    "all": [
+      "summary",
+      "das",
+      "sar",
+      "stage"
+    ]
+  },
+  "image_free_sets": {
+    "weather_alone": [
+      "summary"
+    ]
+  },
+  "learners": [
+    "logistic",
+    "gbdt"
+  ],
+  "logistic_c": 1.0,
+  "gbdt": {
+    "learning_rate": 0.05,
+    "max_iter": 150,
+    "max_leaf_nodes": 8,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+  },
+  "shuffles": 3,
+  "train_cross_fit_folds": 5,
+  "bootstrap": 2000,
+  "low_extents": [
+    "10",
+    "20"
+  ]
+}

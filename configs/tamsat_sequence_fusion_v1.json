@@ -1,0 +1,109 @@
+{
+  "name": "tamsat_sequence_fusion_v1",
+  "entry": "tamsat_sequence_fusion",
+  "purpose": "Test whether the day by day order of TAMSAT rainfall before capture adds information to DINOv2 out of fold image predictions beyond rainfall totals. Evaluated on validation and by training cross fitting grouped by farmer capture month and location. Test is never read",
+  "hypotheses": {
+    "H_order": "Gradient boosting fusion with TAMSAT 6 day rainfall bins has lower log loss on all images than the same fusion with each image's days shuffled before binning",
+    "H_beyond_totals": "Gradient boosting fusion with TAMSAT 6 day rainfall bins has lower log loss on all images than fusion with the seven TAMSAT totals and dry spell summaries"
+  },
+  "decision_rule": "A hypothesis is supported when the 95 percent farmer bootstrap interval of the log loss difference is below zero on validation and under both the capture month and the location grouped training cross fitting. The farmer grouped training cross fitting is reported but cannot support a hypothesis alone because it may reward time and location identification. The daily representation and the logistic fusion are secondary. Gradient boosting is primary here because rainfall order effects are not linear and because it was the stronger learner in the training cross fitting of late_fusion_dinov2_crossfit_v1. Hyperparameters are fixed and not tuned",
+  "seed": 42,
+  "crossfit_runs": [
+    "crossfit_dinov2_512_es_fold0",
+    "crossfit_dinov2_512_es_fold1",
+    "crossfit_dinov2_512_es_fold2",
+    "crossfit_dinov2_512_es_fold3",
+    "crossfit_dinov2_512_es_fold4"
+  ],
+  "groupings": [
+    "capture_month",
+    "location"
+  ],
+  "environment": {
+    "sequence_channels": [
+      "tamsat_precipitation_mm"
+    ],
+    "sequence_length": 60,
+    "summary_specs": [
+      [
+        "tamsat_precipitation_mm",
+        "sum",
+        10
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "sum",
+        30
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "sum",
+        60
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "dry_days",
+        30
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "dry_days",
+        60
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "longest_dry_spell",
+        30
+      ],
+      [
+        "tamsat_precipitation_mm",
+        "longest_dry_spell",
+        60
+      ]
+    ]
+  },
+  "bin_days": 6,
+  "representation_rules": {
+    "tamsat_totals": "The seven TAMSAT summaries of late_fusion_dinov2_crossfit_v1 over the 60 days before capture",
+    "tamsat_bins": "log1p of ten consecutive 6 day TAMSAT rainfall sums ordered from 60 to 1 days before capture",
+    "tamsat_daily": "log1p of the 60 daily TAMSAT rainfall values ordered from 60 to 1 days before capture",
+    "day_shuffled": "The same 60 daily values with their order permuted independently per image before binning so totals and value distribution are kept and order is lost"
+  },
+  "feature_sets": {
+    "image_only": [],
+    "tamsat_totals": [
+      "summary"
+    ],
+    "tamsat_bins": [
+      "tamsat_bins"
+    ],
+    "tamsat_bins_day_shuffled": [
+      "tamsat_bins_day_shuffled"
+    ],
+    "tamsat_daily": [
+      "tamsat_daily"
+    ],
+    "tamsat_daily_day_shuffled": [
+      "tamsat_daily_day_shuffled"
+    ]
+  },
+  "learners": [
+    "gbdt",
+    "logistic"
+  ],
+  "logistic_c": 1.0,
+  "gbdt": {
+    "learning_rate": 0.05,
+    "max_iter": 150,
+    "max_leaf_nodes": 8,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+  },
+  "shuffles": 3,
+  "train_cross_fit_folds": 5,
+  "bootstrap": 2000,
+  "low_extents": [
+    "10",
+    "20"
+  ]
+}
