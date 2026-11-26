@@ -1,0 +1,33 @@
+{
+  "name": "adapt_dinov2_v1",
+  "entry": "adapt",
+  "purpose": "Step 3 domain adaptive self supervised continuation of DINOv2 on unlabeled maize field photos from training and unassigned farmers only with DINO self distillation and the last two blocks unfrozen",
+  "backbone": "dinov2_vitb14",
+  "trainable_blocks": 2,
+  "drop_path": 0.1,
+  "epochs": 20,
+  "warmup_epochs": 2,
+  "freeze_prototypes_epochs": 1,
+  "batch_size": 64,
+  "workers": 8,
+  "lr_blocks": 5e-05,
+  "lr_head": 0.0005,
+  "weight_decay": 0.04,
+  "prototypes": 8192,
+  "global_size": 224,
+  "local_size": 98,
+  "local_crops": 6,
+  "decode_size": [
+    512,
+    384
+  ],
+  "student_temp": 0.1,
+  "teacher_temp": [
+    0.04,
+    0.07
+  ],
+  "teacher_temp_warmup_epochs": 5,
+  "teacher_momentum": 0.996,
+  "center_momentum": 0.9,
+  "seed": 42
+}

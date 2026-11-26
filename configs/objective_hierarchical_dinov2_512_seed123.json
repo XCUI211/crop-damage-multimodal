@@ -1,0 +1,22 @@
+{
+  "name": "objective_hierarchical_dinov2_512_seed123",
+  "entry": "objectives",
+  "purpose": "Step 2b hierarchical heads with a damage present head and a damage type head trained on damaged images only and composed into three class probabilities with the damage threshold tuned on inner held out farmers",
+  "backbone": "dinov2_vitb14",
+  "width": 512,
+  "height": 384,
+  "epochs": 30,
+  "warmup_epochs": 2,
+  "lr": 0.0002,
+  "layer_decay": 0.75,
+  "weight_decay": 0.05,
+  "drop_path": 0.1,
+  "label_smoothing": 0.1,
+  "ema_decay": 0.9995,
+  "batch_size": 32,
+  "workers": 8,
+  "seed": 123,
+  "inner_fraction": 0.1,
+  "patience": 5,
+  "objective": "hierarchical"
+}
