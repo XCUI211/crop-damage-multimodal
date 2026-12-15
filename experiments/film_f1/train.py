@@ -209,6 +209,8 @@ def permutation_tests(model, dataset, config, device, output, true_metrics):
 def run(args):
     config_path = Path(__file__).with_name("config.json")
     config = json.loads(config_path.read_text())
+    if args.seed is not None:
+        config["seed"] = args.seed
     seed_everything(config["seed"])
     torch.set_num_threads(config["cpu_threads"])
     output = args.output.resolve()
@@ -329,7 +331,7 @@ def run(args):
         permutation = permutation_tests(models["F1"], datasets["val"], config, device, output / "F1", summary["F1"])
     if any(digest(path) != hashes[path.name] for path in source_paths):
         raise RuntimeError("Experiment inputs changed")
-    record = dict(status="completed", seed=42, models=summary, film_improved=improved,
+    record = dict(status="completed", seed=config["seed"], models=summary, film_improved=improved,
                   f1_minus_image_only_macro_f1=best["F1"] - best["F_prime"], permutation=permutation,
                   frozen_parameters_and_batchnorm_unchanged=True, source_hashes=hashes,
                   elapsed_seconds=time.monotonic() - started, gpu=torch.cuda.get_device_name(),
@@ -339,7 +341,7 @@ def run(args):
     save_json(output / "experiment_summary.json", record)
     save_json(output / "run_config.json", dict(config=config, status="completed", summary=record))
     report = ["Weather and growth stage conditioned FiLM F1", "==========================================", "",
-              "Seed 42 only with unchanged farmer grouped train and validation assignments and no test evaluation.", "",
+              f"Seed {config['seed']} only with unchanged farmer grouped train and validation assignments and no test evaluation.", "",
               "| Model | Best epoch | Validation accuracy | Validation Macro F1 |", "|---|---:|---:|---:|"]
     for name, result in summary.items():
         report.append(f"| {name} | {result['best_epoch']} | {result['accuracy']:.6f} | {result['macro_f1']:.6f} |")
@@ -359,4 +361,5 @@ if __name__ == "__main__":
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--seed", type=int, default=None)
     run(parser.parse_args())

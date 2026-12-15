@@ -159,12 +159,17 @@ def main(args):
               for s, v in group_metrics(y, p, [r["growth_stage"] for r in test]).items()]
     replicates = bootstrap_indices(farmers, config["bootstrap"], config["seed"])
     members = lambda g: [probabilities[m] for m in config["groups"][g]]
+    primary_pairs = config["primary"] if isinstance(config["primary"][0], list) else [config["primary"]]
     differences = [dict(reference=a, candidate=b, role=role, **difference(y, members(a), members(b), replicates))
-                   for role, pairs in (("primary", [config["primary"]]), ("secondary", config["secondary"]))
+                   for role, pairs in (("primary", primary_pairs), ("secondary", config["secondary"]))
                    for a, b in pairs]
     primary = differences[0]
     decision = dict(supported=bool(primary["macro_f1_low"] > 0),
                     **{k: primary[k] for k in ("macro_f1_difference", "macro_f1_low", "macro_f1_high")})
+    decision["primary_decisions"] = [dict(reference=d["reference"], candidate=d["candidate"],
+                                          supported=bool(d["macro_f1_low"] > 0),
+                                          **{k: d[k] for k in ("macro_f1_difference", "macro_f1_low", "macro_f1_high")})
+                                     for d in differences[:len(primary_pairs)]]
     groups = group_rows(config, metrics, validation_scores(config, args))
     audit = dict(cohort=cohort_audit, validation_reproduction=checks,
                  test_counts=dict(images=len(test), farmers=len(set(farmers.tolist())),

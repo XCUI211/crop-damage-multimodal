@@ -1,0 +1,117 @@
+{
+  "name": "final_test_v2",
+  "entry": "final_test",
+  "purpose": "Test split estimates for every model group that carries a conclusion of the thesis with five seeds each following docs/final_test_protocol_v2.md",
+  "hypothesis": "DINOv2 has a higher test macro F1 than C prime and the FiLM model has a higher test macro F1 than its image only control and I has a higher test macro F1 than C prime",
+  "decision_rule": "Each primary difference in mean macro F1 over five seeds is supported if the lower end of its 95 percent farmer cluster bootstrap interval is above zero and every result is reported whichever way it falls",
+  "seed": 42,
+  "new_models": {
+    "DINOv2_seed_2024": "finetune_dinov2_512_es_seed2024",
+    "DINOv2_seed_3407": "finetune_dinov2_512_es_seed3407",
+    "DINOv2_seed_9999": "finetune_dinov2_512_es_seed9999",
+    "ResNet50_ES_seed_123": "finetune_resnet50_512_es_seed123",
+    "ResNet50_ES_seed_2024": "finetune_resnet50_512_es_seed2024",
+    "ResNet50_ES_seed_3407": "finetune_resnet50_512_es_seed3407",
+    "ResNet50_ES_seed_9999": "finetune_resnet50_512_es_seed9999"
+  },
+  "existing_models": {
+    "C_prime_seed_42": "analysis/c_prime_i_final_test/C_prime_seed_42/test_predictions.csv",
+    "C_prime_seed_123": "analysis/c_prime_i_final_test/C_prime_seed_123/test_predictions.csv",
+    "C_prime_seed_2024": "analysis/c_prime_i_final_test/C_prime_seed_2024/test_predictions.csv",
+    "C_prime_seed_3407": "analysis/c_prime_i_final_test/C_prime_seed_3407/test_predictions.csv",
+    "C_prime_seed_9999": "analysis/c_prime_i_final_test/C_prime_seed_9999/test_predictions.csv",
+    "I_seed_42": "analysis/c_prime_i_final_test/I_seed_42/test_predictions.csv",
+    "I_seed_123": "analysis/c_prime_i_final_test/I_seed_123/test_predictions.csv",
+    "I_seed_2024": "analysis/c_prime_i_final_test/I_seed_2024/test_predictions.csv",
+    "I_seed_3407": "analysis/c_prime_i_final_test/I_seed_3407/test_predictions.csv",
+    "I_seed_9999": "analysis/c_prime_i_final_test/I_seed_9999/test_predictions.csv",
+    "DINOv2_seed_42": "results/final_test_v1/test_predictions_DINOv2_seed_42.csv",
+    "DINOv2_seed_123": "results/final_test_v1/test_predictions_DINOv2_seed_123.csv",
+    "ResNet50_ES_seed_42": "results/final_test_v1/test_predictions_ResNet50_ES_seed_42.csv",
+    "FiLM_F1_seed_42": "analysis/film_final_test/results_v2/FiLM_F1_seed_42/test_predictions.csv",
+    "FiLM_F1_seed_123": "analysis/film_final_test/results_v2/FiLM_F1_seed_123/test_predictions.csv",
+    "FiLM_F1_seed_2024": "analysis/film_final_test/results_v2/FiLM_F1_seed_2024/test_predictions.csv",
+    "FiLM_F1_seed_3407": "analysis/film_final_test/results_v2/FiLM_F1_seed_3407/test_predictions.csv",
+    "FiLM_F1_seed_9999": "analysis/film_final_test/results_v2/FiLM_F1_seed_9999/test_predictions.csv",
+    "FiLM_Fprime_seed_42": "analysis/film_final_test/results_v2/FiLM_Fprime_seed_42/test_predictions.csv",
+    "FiLM_Fprime_seed_123": "analysis/film_final_test/results_v2/FiLM_Fprime_seed_123/test_predictions.csv",
+    "FiLM_Fprime_seed_2024": "analysis/film_final_test/results_v2/FiLM_Fprime_seed_2024/test_predictions.csv",
+    "FiLM_Fprime_seed_3407": "analysis/film_final_test/results_v2/FiLM_Fprime_seed_3407/test_predictions.csv",
+    "FiLM_Fprime_seed_9999": "analysis/film_final_test/results_v2/FiLM_Fprime_seed_9999/test_predictions.csv"
+  },
+  "existing_validation_summary": "analysis/final_test_v2/validation_summary.csv",
+  "groups": {
+    "C_prime": [
+      "C_prime_seed_42",
+      "C_prime_seed_123",
+      "C_prime_seed_2024",
+      "C_prime_seed_3407",
+      "C_prime_seed_9999"
+    ],
+    "I": [
+      "I_seed_42",
+      "I_seed_123",
+      "I_seed_2024",
+      "I_seed_3407",
+      "I_seed_9999"
+    ],
+    "ResNet50_ES": [
+      "ResNet50_ES_seed_42",
+      "ResNet50_ES_seed_123",
+      "ResNet50_ES_seed_2024",
+      "ResNet50_ES_seed_3407",
+      "ResNet50_ES_seed_9999"
+    ],
+    "DINOv2": [
+      "DINOv2_seed_42",
+      "DINOv2_seed_123",
+      "DINOv2_seed_2024",
+      "DINOv2_seed_3407",
+      "DINOv2_seed_9999"
+    ],
+    "FiLM_Fprime": [
+      "FiLM_Fprime_seed_42",
+      "FiLM_Fprime_seed_123",
+      "FiLM_Fprime_seed_2024",
+      "FiLM_Fprime_seed_3407",
+      "FiLM_Fprime_seed_9999"
+    ],
+    "FiLM_F1": [
+      "FiLM_F1_seed_42",
+      "FiLM_F1_seed_123",
+      "FiLM_F1_seed_2024",
+      "FiLM_F1_seed_3407",
+      "FiLM_F1_seed_9999"
+    ]
+  },
+  "primary": [
+    [
+      "C_prime",
+      "DINOv2"
+    ],
+    [
+      "FiLM_Fprime",
+      "FiLM_F1"
+    ],
+    [
+      "C_prime",
+      "I"
+    ]
+  ],
+  "secondary": [
+    [
+      "ResNet50_ES",
+      "DINOv2"
+    ],
+    [
+      "C_prime",
+      "ResNet50_ES"
+    ]
+  ],
+  "validation_check": {
+    "min_argmax_agreement": 0.999,
+    "max_probability_difference": 0.01
+  },
+  "ece_bins": 15,
+  "bootstrap": 2000
+}

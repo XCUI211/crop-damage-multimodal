@@ -1,0 +1,22 @@
+{
+  "name": "finetune_resnet50_512_es_seed2024",
+  "entry": "finetune",
+  "purpose": "Additional seed for the five seed final comparison with the unchanged step 1 recipe and the same farmer held out tenth for early stopping",
+  "backbone": "resnet50",
+  "width": 512,
+  "height": 384,
+  "epochs": 30,
+  "warmup_epochs": 2,
+  "fixres_epochs": 0,
+  "lr": 0.0002,
+  "layer_decay": 0.75,
+  "weight_decay": 0.05,
+  "drop_path": 0.1,
+  "label_smoothing": 0.1,
+  "ema_decay": 0.9995,
+  "batch_size": 32,
+  "workers": 8,
+  "seed": 2024,
+  "inner_fraction": 0.1,
+  "patience": 5
+}
