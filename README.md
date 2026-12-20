@@ -144,17 +144,6 @@ python -m src.cropdamage.backbones.final_test --config configs/final_test_v2.jso
 
 Version 2 adds the remaining DINOv2 and ResNet-50 seeds and the FiLM models to version 1, and reads the version 1 test predictions of the first seeds.
 
-## Where the paper results come from
-
-| ECPA 2027 paper | Produced by | Output |
-|---|---|---|
-| Table 1, data set counts | Step 1 | printed by `create_farmer_splits.py`, also in `data_audit.json` of every Step 3 run |
-| Figure 2, matched validation differences | Step 2 | `results/c_prime_*_five_seeds`, `results/seed_repeats_*`, `results/i_shuffled_weather_control`, `results/film_f1_seed*` |
-| Table 3, test results | Steps 2 to 4 | `results/final_test_v2` |
-| Table 4, late fusion log loss changes | Step 3 | `results/late_fusion_dinov2_crossfit_v1` |
-| Figure 3, cross-fitting grouping check | Step 3 | `results/late_fusion_grouping_check_v1` |
-
-The `analysis/` folders contain the descriptive and diagnostic analyses of the thesis. Each runs from the repository root after the steps whose outputs it reads.
 
 ## Reference
 
